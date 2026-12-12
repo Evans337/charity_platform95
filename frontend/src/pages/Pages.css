@@ -1,0 +1,45 @@
+.pg-page { font-family: "Montserrat", sans-serif; color: #333; text-align: left; background: #fdf6ee; }
+.pg-header { padding: 3.5rem 8%; color: #fff; background: linear-gradient(120deg, #ee7d00, #ea5d94); }
+.pg-header h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.pg-header p { margin: .4rem 0 0; opacity: .95; }
+
+.pg-body { padding: 3rem 8% 4rem; }
+.pg-center { display: flex; justify-content: center; }
+.pg-text { max-width: 760px; margin-bottom: 2.5rem; }
+.pg-text h2 { color: #ee7d00; margin-top: 0; }
+.pg-text p { line-height: 1.9; color: #555; }
+
+.pg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; }
+.pg-card { padding: 1.8rem; border-radius: 18px; color: #fff; transition: transform .3s; }
+.pg-card:hover { transform: translateY(-6px); }
+.pg-card h3 { margin: 0 0 .6rem; }
+.pg-card p { margin: 0; line-height: 1.7; font-size: .92rem; }
+.pg-card.orange { background: #ee7d00; }
+.pg-card.pink { background: #ea5d94; }
+.pg-card.blue { background: #1e4fa3; }
+
+.pg-cta { text-align: center; margin-top: 3.5rem; }
+.pg-cta h2 { color: #ee7d00; }
+
+.pg-btn {
+  display: inline-block; padding: .95rem 2rem; border-radius: 999px; border: none; cursor: pointer;
+  background: #ee7d00; color: #fff; font-family: inherit; font-size: .78rem; font-weight: 800;
+  letter-spacing: 1px; text-transform: uppercase; text-decoration: none;
+  transition: transform .25s, box-shadow .25s, background .25s;
+}
+.pg-btn:hover { background: #d46f00; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(238,125,0,.4); }
+
+.pg-form {
+  width: 100%; max-width: 560px; background: #fff; border-radius: 18px;
+  padding: 2.2rem; box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+.pg-field { margin-bottom: 1.1rem; }
+.pg-field label {
+  display: block; font-size: .72rem; font-weight: 800; letter-spacing: 1px;
+  text-transform: uppercase; color: #444; margin-bottom: .4rem;
+}
+.pg-field input, .pg-field textarea {
+  width: 100%; padding: .85rem 1rem; border: 2px solid #e5e4e7; border-radius: 12px;
+  font-size: .95rem; font-family: inherit; outline: none; transition: border-color .2s;
+}
+.pg-field input:focus, .pg-field textarea:focus { border-color: #ee7d00; }

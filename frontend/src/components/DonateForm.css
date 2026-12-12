@@ -1,0 +1,89 @@
+/* Donate form */
+.dn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dn-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.dn-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.dn-btn.ghost {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+}
+
+.dn-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.dn-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.dn-field label,
+.dn-check label {
+  color: #334155;
+  font-weight: 600;
+}
+
+.dn-field input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font: inherit;
+}
+
+.dn-field input:focus {
+  border-color: #2563eb;
+  outline: 2px solid rgba(37, 99, 235, 0.15);
+}
+
+.dn-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.dn-error {
+  border-radius: 8px;
+  padding: 0.75rem;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.dn-thanks {
+  margin-top: 1.2rem;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 600;
+}

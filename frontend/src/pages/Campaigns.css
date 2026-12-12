@@ -1,0 +1,60 @@
+.campaigns-page { font-family: "Montserrat", sans-serif; color: #333; text-align: left; }
+
+.campaigns-hero {
+  text-align: center; padding: 4rem 8% 3rem; color: #fff;
+  background: linear-gradient(120deg, #ee7d00, #ea5d94);
+}
+.campaigns-hero h1 { font-size: 2.8rem; margin: 0 0 .5rem; }
+.campaigns-hero p { margin: 0 0 1.5rem; opacity: .95; }
+.campaigns-search {
+  width: min(480px, 100%); padding: .9rem 1.4rem; border: none;
+  border-radius: 999px; font-size: .95rem; outline: none;
+}
+
+.campaigns-list { padding: 3.5rem 8%; background: #fdf6ee; min-height: 50vh; }
+.message { text-align: center; font-size: 1.05rem; color: #666; }
+.message.error { color: #c0392b; font-weight: 600; }
+
+.campaign-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.8rem;
+}
+.campaign-card {
+  background: #fff; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,.08); transition: transform .3s, box-shadow .3s;
+  animation: cardRise .6s ease both;
+}
+.campaign-card:hover { transform: translateY(-8px); box-shadow: 0 14px 30px rgba(0,0,0,.15); }
+
+.campaign-image {
+  position: relative; height: 180px; background: linear-gradient(135deg, #ee7d00, #ea5d94);
+  background-size: cover; background-position: center;
+}
+.campaign-tag, .campaign-status {
+  position: absolute; top: 1rem; padding: .3rem .8rem; border-radius: 999px;
+  font-size: .65rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+}
+.campaign-tag { left: 1rem; background: #fff; color: #ee7d00; }
+.campaign-status { right: 1rem; background: rgba(0,0,0,.45); color: #fff; }
+
+.campaign-body { padding: 1.4rem; }
+.campaign-body h3 { margin: 0 0 .3rem; font-size: 1.15rem; color: #222; }
+.campaign-location { margin: 0 0 .7rem; font-size: .8rem; color: #ee7d00; font-weight: 700; }
+.campaign-desc { font-size: .88rem; line-height: 1.6; color: #555; margin: 0 0 1rem; }
+
+.campaign-progress { height: 10px; background: #eee; border-radius: 999px; overflow: hidden; }
+.campaign-progress-fill {
+  height: 100%; background: #ee7d00; border-radius: 999px; animation: grow 1.2s ease both;
+}
+.campaign-meta { font-size: .85rem; color: #666; margin: .7rem 0 .2rem; }
+.campaign-end { font-size: .75rem; color: #999; margin: 0 0 1.1rem; }
+
+.campaign-btn {
+  display: block; text-align: center; padding: .9rem; border-radius: 999px;
+  background: #ee7d00; color: #fff; font-size: .75rem; font-weight: 800;
+  letter-spacing: 1px; text-transform: uppercase; text-decoration: none;
+  transition: background .25s, transform .25s;
+}
+.campaign-btn:hover { background: #d46f00; transform: translateY(-2px); }
+
+@keyframes grow { from { width: 0; } }
+@keyframes cardRise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }

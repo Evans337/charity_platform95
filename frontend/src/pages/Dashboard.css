@@ -1,0 +1,237 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import api from "../api/client";
+import ExportButtons from "../components/ExportButtons";
+import { useAuth } from "../context/AuthContext";
+import "./Dashboard.css";
+
+export default function DonorDashboard() {
+  const { user } = useAuth();
+  const [donations, setDonations] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    api
+      .get("/donations/my-donations/")
+      .then((res) => setDonations(res.data))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const successful = donations.filter((d) => d.status === "success");
+  const total = successful.reduce((sum, d) => sum + Number(d.amount), 0);
+
+  return (
+    <div className="db-page">
+      <div className="db-header">
+        <div>
+          <h1>Welcome back, {user.name.split(" ")[0]}</h1>
+          <p>Thank you for making a difference.</p>
+        </div>
+        <Link to="/campaigns" className="db-btn">Find a campaign</Link>
+      </div>
+
+      <div className="db-body">
+        <div className="db-stats">
+          <div className="db-stat orange">
+            <strong>{successful.length}</strong>
+            <span>Donations made</span>
+          </div>
+          <div className="db-stat pink">
+            <strong>${total.toLocaleString()}</strong>
+            <span>Given in total</span>
+          </div>
+        </div>
+
+        <h2>Donation history</h2>
+
+        {loading && <p className="db-loading">Loading...</p>}
+
+        {!loading && donations.length === 0 && (
+          <div className="db-empty">
+            You haven't made a donation yet.{" "}
+            <Link to="/campaigns">Find a campaign</Link> to get started.
+          </div>
+        )}
+
+        {!loading && donations.length > 0 && (
+          <>
+            <div className="db-tools">
+              <span>Download your history:</span>
+              <ExportButtons
+                path="/donations/my-donations/export/"
+                name="my-donations"
+                compact
+              />
+            </div>
+            <div className="db-card">
+              <table className="db-table">
+                <thead>
+                  <tr>
+                    <th>Campaign</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {donations.map((d) => (
+                    <tr key={d.id}>
+                      <td>
+                        <Link to={`/campaigns/${d.campaign}`}>{d.campaign_title}</Link>
+                      </td>
+                      <td>${Number(d.amount).toLocaleString()}</td>
+                      <td><span className={`db-pill ${d.status}`}>{d.status}</span></td>
+                      <td>{new Date(d.created_at).toLocaleDateString()}</td>
+                      </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* Dashboard page */
+.db-page {
+  min-height: 100vh;
+  background: #f7f8fc;
+  color: #1f2937;
+}
+
+.db-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 48px;
+  background: #fff;
+  border-bottom: 1px solid #e8e8ee;
+}
+
+.db-header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+.db-header p {
+  margin: 0;
+  color: #777;
+}
+
+.db-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #f7945b;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.db-body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.db-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.db-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.db-stat strong {
+  font-size: 30px;
+}
+
+.db-stat span {
+  margin-top: 4px;
+  color: #777;
+}
+
+.db-stat.orange strong {
+  color: #f7945b;
+}
+
+.db-stat.pink strong {
+  color: #e56b91;
+}
+
+.db-loading,
+.db-empty {
+  padding: 24px;
+  text-align: center;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.db-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.db-card {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.db-table th,
+.db-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.db-table th {
+  color: #777;
+  font-size: 14px;
+}
+
+.db-table a {
+  color: #5b5bd6;
+}
+
+.db-pill {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  text-transform: capitalize;
+  background: #eee;
+}
+
+.db-pill.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+@media (max-width: 640px) {
+  .db-header {
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .db-stats {
+    grid-template-columns: 1fr;
+  }
+}

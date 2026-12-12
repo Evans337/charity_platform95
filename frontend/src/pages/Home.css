@@ -1,0 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Oswald:wght@500;600&display=swap");
+
+.home { font-family: "Montserrat", sans-serif; color: #333; text-align: left; }
+
+/* Stats strip */
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem; padding: 3rem 8%; background: #fdf6ee; text-align: center;
+}
+.stat-label { font-size: .85rem; font-weight: 700; margin: 0; }
+.stat-amount { font-size: 2.2rem; font-weight: 800; margin: .3rem 0 .8rem; }
+.stat-link {
+  font-size: .7rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid currentColor;
+}
+.stat-blue .stat-link { color: #1a9ad7; }
+.stat-dark .stat-amount, .stat-dark .stat-link { color: #1f2937; }
+.stat-orange .stat-amount, .stat-orange .stat-label, .stat-orange .stat-link { color: #ee7d00; }
+
+/* 2 x 2 tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; }
+.tile {
+  position: relative; min-height: 480px; display: flex; align-items: flex-end;
+  padding: 2.5rem; color: #fff; background-size: cover; background-position: center;
+  overflow: hidden;
+}
+.tile::before {
+  content: ""; position: absolute; inset: 0; opacity: .85;
+  transition: opacity .4s;
+}
+.tile:hover::before { opacity: .7; }
+.tile-orange { background-color: #ee7d00; }
+.tile-orange::before { background: #ee7d00; }
+.tile-dark { background-color: #3a3a3a; }
+.tile-dark::before { background: #2b2b2b; opacity: .6; }
+.tile-pink { background-color: #ea5d94; }
+.tile-pink::before { background: #ea5d94; }
+.tile-amber { background-color: #f08a24; }
+.tile-amber::before { background: #f08a24; opacity: .8; }
+
+.tile-content {
+  position: relative; z-index: 1; max-width: 330px;
+  animation: rise .8s ease both;
+}
+.align-right { justify-content: flex-end; }
+.align-center { justify-content: center; text-align: center; }
+.tile h2 {
+  font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 2px;
+  font-size: 2.4rem; line-height: 1.05; margin: 0 0 1rem;
+}
+.tile p { font-size: .9rem; line-height: 1.6; margin: 0 0 1rem; }
+.learn {
+  display: inline-block; color: #fff; font-size: .7rem; font-weight: 800;
+  letter-spacing: 1px; text-transform: uppercase; text-decoration: none;
+  border-bottom: 2px solid #fff; padding-bottom: 3px; margin-bottom: 1.5rem;
+}
+.badge {
+  position: absolute; top: 1.5rem; right: 1.5rem; z-index: 1;
+  background: rgba(0,0,0,.25); padding: .4rem .9rem; font-size: .65rem;
+  font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* Pill buttons */
+.pill {
+  display: block; text-align: center; padding: 1rem 1.6rem; border-radius: 999px;
+  font-size: .72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  text-decoration: none; background: #fff; transition: transform .25s, box-shadow .25s;
+}
+.pill:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+.pill-orange, .pill-amber { color: #ee7d00; }
+.pill-dark { color: #222; }
+.pill-pink { color: #ea5d94; }
+.pill-solid { display: inline-block; background: #ee7d00; color: #fff; }
+
+/* Feature section */
+.feature {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  gap: 3rem; padding: 6rem 8%;
+}
+.feature-mark {
+  font-family: "Oswald", sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: 4px; text-transform: uppercase; color: #ee7d00; text-align: center;
+}
+.feature-mark span { color: #f5b335; }
+.feature-text h2 {
+  font-family: "Oswald", sans-serif; color: #ee7d00; font-size: 2.4rem;
+  text-transform: uppercase; margin: 0 0 .4rem;
+}
+.feature-text h3 { color: #ee7d00; font-size: 1rem; margin: 0 0 1rem; }
+.feature-text p { font-size: .9rem; line-height: 1.8; color: #555; margin-bottom: 1.8rem; }
+
+.footer { background: #2b2b2b; color: #ddd; text-align: center; padding: 1.8rem; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 800px) {
+  .tiles, .feature { grid-template-columns: 1fr; }
+  .tile { min-height: 420px; }
+}

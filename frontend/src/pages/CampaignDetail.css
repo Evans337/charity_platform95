@@ -1,0 +1,40 @@
+.detail-page { font-family: "Montserrat", sans-serif; color: #333; text-align: left; }
+.detail-message { text-align: center; padding: 4rem; font-size: 1.1rem; }
+.detail-message.error { color: #c0392b; font-weight: 600; }
+
+.detail-hero {
+  min-height: 340px; display: flex; align-items: flex-end;
+  background: linear-gradient(135deg, #ee7d00, #ea5d94);
+  background-size: cover; background-position: center;
+}
+.detail-hero-overlay {
+  width: 100%; padding: 3rem 8%; color: #fff;
+  background: linear-gradient(transparent, rgba(0,0,0,.65));
+}
+.detail-hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); margin: .6rem 0 .3rem; }
+.detail-hero p { margin: 0; opacity: .9; }
+.detail-tag {
+  display: inline-block; background: #fff; color: #ee7d00; padding: .3rem .9rem;
+  border-radius: 999px; font-size: .7rem; font-weight: 800;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+
+.detail-layout {
+  display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem;
+  padding: 3rem 8%; background: #fdf6ee;
+}
+.detail-story h2 { color: #ee7d00; margin-top: 0; }
+.detail-story p { line-height: 1.8; color: #555; }
+.detail-dates { font-size: .85rem; color: #999; }
+.detail-back { color: #ee7d00; font-weight: 700; text-decoration: none; }
+
+.detail-box {
+  background: #fff; border-radius: 18px; padding: 2rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,.08); align-self: start; color: #333;
+}
+.detail-raised { font-size: 2.2rem; font-weight: 800; margin: 0; color: #222; }
+.detail-goal { margin: .2rem 0 1rem; color: #777; font-size: .9rem; }
+.detail-percent { font-weight: 700; margin: .6rem 0 .2rem; }
+.detail-status { font-size: .8rem; color: #999; text-transform: capitalize; margin-bottom: 1.2rem; }
+
+@media (max-width: 800px) { .detail-layout { grid-template-columns: 1fr; } }

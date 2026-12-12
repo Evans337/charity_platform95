@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../api/client";
 import { useAuth } from "../context/AuthContext";
+import "./Dashboard.css";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -25,52 +26,41 @@ export default function Dashboard() {
   }, []);
 
   return (
-    <div className="container page">
-      <h1>Dashboard</h1>
+    <div className="db-page">
+      <div className="db-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Welcome, {user?.name}.</p>
+        </div>
+        {user?.role === "charity" && (
+          <Link className="db-btn" to="/campaigns/new">Create campaign</Link>
+        )}
+      </div>
 
-      <p>
-        Welcome, <strong>{user?.name}</strong>.
-      </p>
+      <div className="db-body">
+        <h2>Campaigns</h2>
 
-      {user?.role === "charity" && (
-        <p>
-          <Link className="btn btn-primary" to="/campaigns/new">
-            Create campaign
-          </Link>
-        </p>
-      )}
-
-      <section>
-        <h2>Your Campaigns</h2>
-
-        {loading && <p>Loading campaigns...</p>}
-
-        {error && <div className="error-banner">{error}</div>}
-
+        {loading && <p className="db-loading">Loading campaigns...</p>}
+        {error && <div className="db-error">{error}</div>}
         {!loading && !error && campaigns.length === 0 && (
-          <p>No campaigns found.</p>
+          <div className="db-empty">No campaigns found.</div>
         )}
 
         {!loading && !error && campaigns.length > 0 && (
-          <div className="campaign-grid">
+          <div className="db-grid">
             {campaigns.map((campaign) => (
-              <div className="card" key={campaign.id}>
+              <div className="db-camp" key={campaign.id}>
                 <h3>{campaign.title}</h3>
-
                 <p>{campaign.description}</p>
-
                 <p>
-                  <strong>Goal:</strong> {campaign.goal_amount}
+                  <strong>Goal:</strong> ${Number(campaign.goal_amount).toLocaleString()}
                 </p>
-
-                <Link to={`/campaigns/${campaign.id}`}>
-                  View campaign
-                </Link>
+                <Link to={`/campaigns/${campaign.id}`}>View campaign</Link>
               </div>
             ))}
           </div>
         )}
-      </section>
+      </div>
     </div>
   );
 }

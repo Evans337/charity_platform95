@@ -1,0 +1,26 @@
+.site-footer {
+  margin-top: auto; background: #2b2b2b; color: #ddd; padding: 3.5rem 8% 1.5rem;
+  font-family: "Montserrat", sans-serif; text-align: left;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem;
+  padding-bottom: 2rem; border-bottom: 1px solid #444;
+}
+.footer-brand {
+  font-family: "Oswald", sans-serif; font-size: 1.6rem; letter-spacing: 2px;
+  text-transform: uppercase; color: #ee7d00; margin: 0 0 .8rem;
+}
+.footer-brand span { color: #f5b335; }
+.site-footer p { font-size: .88rem; line-height: 1.7; margin: 0; max-width: 360px; }
+.site-footer h4 {
+  font-size: .75rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  color: #fff; margin: 0 0 1rem;
+}
+.site-footer a {
+  display: block; color: #ddd; text-decoration: none; font-size: .88rem; margin-bottom: .6rem;
+  transition: color .2s;
+}
+.site-footer a:hover { color: #ee7d00; }
+.footer-copy { text-align: center; max-width: none !important; padding-top: 1.5rem; font-size: .8rem !important; color: #999; }
+
+@media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; } }

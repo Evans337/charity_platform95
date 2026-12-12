@@ -1,4 +1,3 @@
-
 from django.conf import settings
 from django.db import models
 
@@ -12,8 +11,14 @@ class DonationStatus(models.TextChoices):
 
 
 class Donation(models.Model):
+    """
+    A donation is created as PENDING, then moved to SUCCESS only after the
+    payment is verified (see donations/services.py::mark_donation_success,
+    called by the Stripe webhook). raised_amount on the campaign changes only
+    at that step, never when the donation is first created.
+    """
     donor = models.ForeignKey(
-     settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="donations"
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="donations"
     )
     campaign = models.ForeignKey(
         Campaign, on_delete=models.CASCADE, related_name="donations"
@@ -22,6 +27,9 @@ class Donation(models.Model):
     status = models.CharField(
         max_length=20, choices=DonationStatus.choices, default=DonationStatus.PENDING
     )
+    # Stripe Checkout Session id (cs_...) created when the donor starts paying.
+    stripe_session_id = models.CharField(max_length=255, blank=True, null=True, unique=True)
+    # Stripe PaymentIntent id (pi_...) once paid; "SIMULATED-<id>" in local simulated mode.
     transaction_id = models.CharField(max_length=120, blank=True, null=True)
 
     message = models.CharField(max_length=280, blank=True, null=True)

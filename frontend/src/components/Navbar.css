@@ -1,0 +1,35 @@
+.site-navbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem; padding: 1rem 8%;
+  background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  font-family: "Montserrat", sans-serif;
+}
+.site-brand {
+  font-family: "Oswald", sans-serif; font-size: 1.6rem; letter-spacing: 2px;
+  text-transform: uppercase; color: #ee7d00; text-decoration: none; font-weight: 600;
+}
+.site-brand span { color: #f5b335; }
+
+.site-links { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
+.site-links a, .site-logout {
+  color: #333; text-decoration: none; font-size: .8rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; transition: color .2s;
+  background: none; border: none; cursor: pointer; font-family: inherit; padding: 0;
+}
+.site-links a:hover, .site-logout:hover { color: #ee7d00; }
+.site-links a.active { color: #ee7d00; }
+
+.site-links .site-donate {
+  background: #ee7d00; color: #fff; padding: .7rem 1.6rem; border-radius: 999px;
+  transition: transform .25s, box-shadow .25s, background .25s;
+}
+.site-links .site-donate:hover {
+  background: #d46f00; color: #fff; transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(238,125,0,.4);
+}
+
+@media (max-width: 700px) {
+  .site-navbar { justify-content: center; }
+  .site-links { justify-content: center; gap: 1rem; }
+}

@@ -1,35 +1,36 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import "./Navbar.css";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
 
   return (
-    <nav className="navbar">
-      <div className="container navbar-inner">
-        <Link to="/" className="brand">
-          CharityHub
-        </Link>
+    <header className="site-navbar">
+      <Link to="/" className="site-brand">
+        Charity<span>Hub</span>
+      </Link>
 
-        <div className="nav-links">
-          <Link to="/">Home</Link>
-          <Link to="/campaigns">Campaigns</Link>
+      <nav className="site-links">
+        <NavLink to="/">Home</NavLink>
+        <NavLink to="/campaigns">Campaigns</NavLink>
 
-          {user ? (
-            <>
-              <Link to="/dashboard">Dashboard</Link>
-              <button onClick={logout} className="nav-logout">
-                Logout
-              </button>
-            </>
-          ) : (
-            <>
-              <Link to="/login">Login</Link>
-              <Link to="/register">Register</Link>
-            </>
-          )}
-        </div>
-      </div>
-    </nav>
+        {user ? (
+          <>
+            <NavLink to="/dashboard">Dashboard</NavLink>
+            <button onClick={logout} className="site-logout">
+              Logout
+            </button>
+          </>
+        ) : (
+          <>
+            <NavLink to="/login">Login</NavLink>
+            <NavLink to="/register">Register</NavLink>
+          </>
+        )}
+
+        <Link to="/campaigns" className="site-donate">Donate</Link>
+      </nav>
+    </header>
   );
 }
